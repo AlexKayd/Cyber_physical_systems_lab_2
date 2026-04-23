@@ -1,0 +1,10 @@
+services:
+  llm_service:
+    build: .
+    container_name: lab2_llm_service
+    ports:
+      - "8000:8000" # FastAPI
+      - "11434:11434" # Ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_MODEL=qwen2.5:0.5b
